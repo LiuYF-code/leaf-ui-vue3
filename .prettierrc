@@ -1,0 +1,8 @@
+{
+	"desc": "自定义 Prettier 配置文件，覆盖默认设置，使用单引号；不使用分号；缩进宽度为 4；不使用空格代替制表符；尾随逗号规则为 es5。",
+	"singleQuote": true,
+	"semi": false,
+	"tabWidth": 4,
+	"useTabs": true,
+	"trailingComma": "es5"
+}
