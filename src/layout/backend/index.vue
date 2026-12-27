@@ -67,7 +67,7 @@ const config = reactive({
 	// 菜单主题
 	menuTheme: 'dark',
 	// 顶部主题
-	topTheme: 'dark',
+	topTheme: 'light',
 	// 菜单宽度
 	menuWidth: 210,
 	// 是否只展开当前菜单

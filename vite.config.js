@@ -40,6 +40,15 @@ export default defineConfig(({ command, mode }) => {
 	                // secure: false,
 	            },
 	        },
-	    }
+	    },
+		// 打包配置
+		build: {
+			target: 'es2022' // 或 'esnext'
+		},
+		optimizeDeps: {
+			esbuildOptions: {
+			  target: 'es2022' // 或 'esnext'
+			}
+		}
 	}
 })

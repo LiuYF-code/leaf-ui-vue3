@@ -83,7 +83,7 @@ export const useBackendStore = defineStore('backend', {
 			this.permissionsInit = true
 
 			console.log('后台用户 => ', this.userInfo.data)
-			console.log('权限 =>', this.userInfo.permissions)
+			// console.log('权限 =>', this.userInfo.permissions)
 	      	setPermissions(this.userInfo.permissions)
 			return this.userInfo
   	  	},
