@@ -63,10 +63,13 @@ export const updateIsShow = async (params) => {
 }
 
 // 排序
-export const sort = async (params) => {
+export const sort = async (isUpdateParent, params) => {
 	return request({
 		url: `${BASE_URL}/sort`,
 		method: 'post',
+		params: {
+			isUpdateParent: isUpdateParent
+		},
 		data: params,
 	})
 }

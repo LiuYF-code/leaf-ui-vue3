@@ -173,7 +173,6 @@
 import { ref, nextTick, onMounted, onBeforeUnmount, onActivated } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
-import Sortable from 'sortablejs'
 
 // 表格配置
 import { tableColumns, tableColumnsConfig, getColumnByKey, sorterState, setSorterState } from './js/config'
@@ -463,7 +462,7 @@ const handleUpdateSort = async (id, newSort) => {
     const scrollEl = getTableScrollEl()
     const savedScrollTop = scrollEl ? scrollEl.scrollTop : 0
 
-	const resp = await sort({
+	const resp = await sort(false, {
 		id: id,
 		newSort: newSort,
 	})

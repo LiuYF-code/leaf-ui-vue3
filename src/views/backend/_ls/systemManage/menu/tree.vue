@@ -145,7 +145,8 @@
 							/>
 						</a-form-item>
 					</a-col>
-					<a-col :span="12">
+					<!-- 菜单项 | iframe | 此页面 | 新页面 -->
+					 <a-col v-if="form.type === '2' || form.type === '3' || form.type === '4' || form.type === '5'" :span="12">
 						<a-form-item name="url" label="url">
 							<a-input
 								v-model:value="form.url"
@@ -153,7 +154,7 @@
 						</a-form-item>
 					</a-col>
 					<!-- 菜单项 | 此页面 | 新页面 -->
-					<a-col :span="12">
+					 <a-col v-if="form.type === '2' || form.type === '4' || form.type === '5'" :span="12">
 						<a-form-item name="component" label="组件">
 							<a-input
 								v-model:value="form.component"
@@ -585,7 +586,7 @@ const handleDrag = async (info) => {
 		}
 	}
 	console.log('菜单ID', menuId, '父级菜单ID', parentMenuId, '原顺序', oldSort, '新顺序', newSort)
-	const resp = await sort({
+	const resp = await sort(true, {
 		id: menuId,
 		parentMenuId: parentMenuId,
 		// oldSort: oldSort,

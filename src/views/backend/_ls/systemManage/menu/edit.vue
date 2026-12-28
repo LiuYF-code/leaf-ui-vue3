@@ -1,7 +1,7 @@
 <template>
 	<div class="container">
 		<div class="container-header">
-			<a-button type="primary" @click="handleSave" :loading="loading">保存</a-button>
+			<a-button v-if="type !== 'view'" type="primary" @click="handleSave" :loading="loading">保存</a-button>
 			<a-button @click="handleBack">返回</a-button>
 		</div>
 		<a-form
@@ -49,7 +49,7 @@
 			<a-row :gutter="16">
 				<a-col :span="12">
 					<a-form-item name="type" label="类型">
-						<a-select v-model:value="form.type">
+						<a-select v-model:value="form.type" :disabled="formDisabled">
 							<a-select-option value="1"
 								>菜单目录</a-select-option
 							>
@@ -70,11 +70,11 @@
 					</a-form-item>
 				</a-col>
 			</a-row>
-			<!-- 条件: 菜单项 | iframe | 此页面 | 新页面 -->
-			<a-row v-if="form.type === '2' || form.type === '3' || form.type === '4' || form.type === '5'" :gutter="16">
+			<!-- 条件: 菜单目录 | 菜单项 | iframe | 此页面 | 新页面 -->
+			<a-row v-if="form.type === '1' || form.type === '2' || form.type === '3' || form.type === '4' || form.type === '5'" :gutter="16">
 				<a-col :span="12">
 					<a-form-item name="icon" label="菜单图标">
-						<AntdIconPicker v-model:value="form.icon" />
+						<AntdIconPicker v-model:value="form.icon" :disabled="formDisabled" />
 					</a-form-item>
 				</a-col>
 				<a-col :span="12">
@@ -83,10 +83,12 @@
 							v-model:checked="form.isShow"
 							checkedValue="1"
 							unCheckedValue="0"
+							:disabled="formDisabled"
 						/>
 					</a-form-item>
 				</a-col>
-				<a-col :span="12">
+				<!-- 菜单项 | iframe | 此页面 | 新页面 -->
+				<a-col v-if="form.type === '2' || form.type === '3' || form.type === '4' || form.type === '5'" :span="12">
 					<a-form-item name="url" label="url">
 						<a-input
 							v-model:value="form.url"
@@ -94,7 +96,8 @@
 						/>
 					</a-form-item>
 				</a-col>
-				<a-col :span="12">
+				<!-- 菜单项 | 此页面 | 新页面 -->
+				<a-col v-if="form.type === '2' || form.type === '4' || form.type === '5'" :span="12">
 					<a-form-item name="component" label="组件">
 						<a-input
 							v-model:value="form.component"
@@ -108,7 +111,7 @@
 			<a-row v-if="form.type === '2'" :gutter="16">
 				<a-col :span="12">
 					<a-form-item name="pageCachable" label="页面缓存">
-						<a-select v-model:value="form.pageCachable">
+						<a-select v-model:value="form.pageCachable" :disabled="formDisabled">
 							<a-select-option value="0">关闭</a-select-option>
 							<a-select-option value="1">开启</a-select-option>
 						</a-select>
