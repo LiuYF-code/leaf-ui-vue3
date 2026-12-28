@@ -1,9 +1,5 @@
 <template>
-	<a-card
-		title="更新日志"
-		:bordered="false"
-		class="home-card"
-	>
+	<a-card title="更新日志" :bordered="false">
 		<template #extra>
 			<a-button
 				type="link"
@@ -12,22 +8,24 @@
 				>更多</a-button
 			>
 		</template>
-		<a-timeline v-if="logList.length" class="log-timeline">
-			<a-timeline-item
-				v-for="item in logList"
-				:key="item.id"
-				:color="getLogColor(item.type)"
-			>
-				<div class="log-item" @click="handleLogClick(item)">
-					<div class="log-item-title">
-						{{ item.version }} {{ getLogTypeName(item.type) }}
+		<div class="update-log-list"">
+			<a-timeline v-if="logList.length" class="log-timeline">
+				<a-timeline-item
+					v-for="item in logList"
+					:key="item.id"
+					:color="getLogColor(item.type)"
+				>
+					<div class="log-item" @click="handleLogClick(item)">
+						<div class="log-item-title">
+							{{ item.version }} {{ getLogTypeName(item.type) }}
+						</div>
+						<div class="log-item-desc">{{ item.content }}</div>
+						<div class="log-item-time">{{ item.releaseDate }}</div>
 					</div>
-					<div class="log-item-desc">{{ item.content }}</div>
-					<div class="log-item-time">{{ item.releaseDate }}</div>
-				</div>
-			</a-timeline-item>
-		</a-timeline>
-		<a-empty v-else description="暂无更新日志" />
+				</a-timeline-item>
+			</a-timeline>
+			<a-empty v-else description="暂无更新日志" />
+		</div>
 	</a-card>
 	<a-modal
 		v-model:open="logDetailOpen"
@@ -70,7 +68,7 @@ const loadLogList = async () => {
     const params = {
 		isReleased: 1,
         pageNum: 1,
-        pageSize: 100,
+        pageSize: 20,
 		sortColum: 'releaseDate',
 		sortOrder: 'desc',
     }
@@ -122,10 +120,8 @@ const getLogTypeName = (type) => {
 </script>
 
 <style scoped>
-/* 更新日志 */
-.log-timeline {
-	padding-top: 4px;
-	max-height: 400px;
+.update-log-list {
+	height: 400px;
 	overflow-y: auto;
 	overflow-x: hidden;
 	scrollbar-width: thin;

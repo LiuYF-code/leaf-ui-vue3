@@ -6,6 +6,7 @@
 			placeholder="请选择图标"
 			readonly
 			:size="size"
+			:disabled="disabled"
 			@click="open = true"
 			class="icon-trigger"
 		>
@@ -18,7 +19,7 @@
 				<QuestionOutlined v-else style="font-size: 18px; color: #bfbfbf" />
 			</template>
 			<template #suffix>
-				<CloseCircleFilled @click="modelValue = null" class="clear-icon" />
+				<CloseCircleFilled v-if="!disabled" @click="modelValue = null" class="clear-icon" />
 			</template>
 		</a-input>
 
@@ -87,6 +88,10 @@ const props = defineProps({
 	size: {
 		type: String,
 		default: 'middle',
+	},
+	disabled: {
+		type: String,
+		default: false,
 	},
 })
 

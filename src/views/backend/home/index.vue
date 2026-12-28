@@ -159,13 +159,4 @@ const dashboardList = computed(() => [
 	font-size: 13px;
 	color: #8c8c8c;
 }
-
-.home-card {
-	margin-bottom: 16px;
-	border-radius: 8px;
-}
-
-.home-card :deep(.ant-card-body) {
-	padding: 5px;
-}
 </style>

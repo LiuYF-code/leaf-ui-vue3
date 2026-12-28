@@ -1,5 +1,5 @@
 <template>
-	<a-card :title="title" :bordered="false" class="home-card">
+	<a-card :title="title" :bordered="false">
 		<template #extra>
 			<a-button
 				type="link"

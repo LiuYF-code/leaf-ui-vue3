@@ -1,7 +1,7 @@
 <template>
     <div class="container">
         <div class="container-header">
-            <a-button type="primary" @click="handleSave" :loading="loading">保存</a-button>
+            <a-button v-if="type !== 'view'" type="primary" @click="handleSave" :loading="loading">保存</a-button>
             <a-button @click="handleBack">返回</a-button>
         </div>
         <a-form

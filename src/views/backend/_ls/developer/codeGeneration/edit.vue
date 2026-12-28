@@ -57,7 +57,7 @@
 			</a-form>
 
 			<AntdTable
-				ref="tableRef"
+				v-model:wrapperRef="tableRef"
 	            bordered
 	            size="small"
 	            :columns="tableColumnsConfig"
@@ -194,7 +194,8 @@ const loading = ref(false)
 
 // ref
 const codePreviewRef = ref()
-let { tableHeight } = useTableHeight(codePreviewRef, {
+const tableRef = ref()
+let { tableHeight } = useTableHeight(tableRef, {
 	bottom: 50,
 })
 
