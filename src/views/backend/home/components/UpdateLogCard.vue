@@ -29,6 +29,22 @@
 		</a-timeline>
 		<a-empty v-else description="暂无更新日志" />
 	</a-card>
+	<a-modal
+		v-model:open="logDetailOpen"
+		title="更新日志详情"
+		:footer="null"
+		width="640px"
+	>
+		<div v-if="selectedLog" class="log-detail">
+			<div class="log-detail-header">
+				<span class="log-detail-version">
+					{{ selectedLog.version }} {{ getLogTypeName(selectedLog.type) }}
+				</span>
+				<span class="log-detail-time">{{ selectedLog.releaseDate }}</span>
+			</div>
+			<div class="log-detail-content">{{ selectedLog.content || '暂无内容' }}</div>
+		</div>
+	</a-modal>
 </template>
 
 <script setup>

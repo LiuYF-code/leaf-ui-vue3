@@ -9,7 +9,7 @@
 					<span class="author-role">作者</span>
 				</div>
 				<div class="author-desc">
-					Leaf UI 后台管理系统作者，欢迎通过 GitHub 交流与反馈。
+					Leaf System 后台管理系统作者，欢迎通过 GitHub 交流与反馈。
 				</div>
 			</div>
 

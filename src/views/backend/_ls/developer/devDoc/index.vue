@@ -4,7 +4,7 @@
 		<header class="doc-header">
 			<div class="header-logo">
 				<div class="logo">L</div>
-				<span>Leaf UI</span>
+				<span>Leaf System</span>
 				<a-tag color="blue">v1.0.0</a-tag>
 			</div>
 			<nav class="header-nav">

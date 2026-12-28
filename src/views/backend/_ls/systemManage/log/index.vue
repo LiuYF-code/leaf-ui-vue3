@@ -115,7 +115,7 @@ import {
 } from '@ant-design/icons-vue'
 
 // 接口
-import { getLog, del, rename, getLogContent } from '@/api/backend/_ls/serverManage/log'
+import { getLog, del, rename, getLogContent } from '@/api/backend/_ls/systemManage/log'
 
 // 加载状态
 const treeLoading = ref(false)

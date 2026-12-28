@@ -125,7 +125,7 @@
     			</a-popconfirm>
 			</template>
 			<template #menuName="{ record, value }">
-				<template v-if="record.type === '2' || record.type === '3' || record.type === '4'">
+				<template v-if="record.type === '2' || record.type === '4' || record.type === '5'">
                 	<a-button
 						v-if="record.isShow === '1'"
 						type="link"

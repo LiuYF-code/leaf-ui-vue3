@@ -86,9 +86,6 @@
 						/>
 					</a-form-item>
 				</a-col>
-			</a-row>
-			<!-- 条件: 菜单项 -->
-			<a-row v-if="form.type === '2'" :gutter="16">
 				<a-col :span="12">
 					<a-form-item name="url" label="url">
 						<a-input
@@ -106,6 +103,9 @@
 						/>
 					</a-form-item>
 				</a-col>
+			</a-row>
+			<!-- 条件: 菜单项 -->
+			<a-row v-if="form.type === '2'" :gutter="16">
 				<a-col :span="12">
 					<a-form-item name="pageCachable" label="页面缓存">
 						<a-select v-model:value="form.pageCachable">
