@@ -702,4 +702,87 @@ const handleSave = async () => {
 .container-right-header button {
 	margin-right: 10px;
 }
+
+@media (max-width: 768px) {
+	.container {
+		padding: 8px;
+		height: auto;
+		min-height: calc(100% - 5px);
+		flex-direction: column;
+		gap: 10px;
+		box-sizing: border-box;
+	}
+
+	.container-left {
+		width: 100%;
+		height: auto;
+		max-height: 310px;
+		flex-shrink: 0;
+		box-sizing: border-box;
+	}
+
+	.container-left-header {
+		height: auto;
+		min-height: 48px;
+		padding: 8px 10px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		line-height: normal;
+		font-size: 16px;
+		box-sizing: border-box;
+	}
+
+	.container-left-header-btn {
+		height: auto;
+		float: none;
+		flex: 1;
+		justify-content: flex-end;
+		min-width: 0;
+	}
+
+	.container-left-header-btn :deep(.ant-input-affix-wrapper) {
+		width: 100% !important;
+		max-width: 220px;
+	}
+
+	.container-left-content {
+		height: auto;
+		max-height: 250px;
+		overflow-y: auto;
+	}
+
+	.container-right {
+		width: 100%;
+		height: auto;
+		min-height: 0;
+		margin-left: 0;
+		padding: 8px;
+		overflow: visible;
+		box-sizing: border-box;
+	}
+
+	.container-right-header {
+		height: auto;
+		padding: 8px 0 12px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.container-right-header button {
+		margin-right: 0;
+	}
+
+	.container-form :deep(.ant-col-12) {
+		flex: 0 0 100%;
+		max-width: 100%;
+	}
+
+	.container-form :deep(.ant-col-24) {
+		flex: 0 0 100%;
+		max-width: 100%;
+	}
+}
 </style>

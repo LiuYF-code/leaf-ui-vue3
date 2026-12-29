@@ -123,6 +123,14 @@
 						danger
 					><DeleteOutlined /></a-button>
     			</a-popconfirm>
+				<a-button
+					class="row-drag-handle"
+					type="text"
+					size="small"
+					title="按住拖动排序"
+					aria-label="拖动排序"
+					@click.stop
+				><HolderOutlined /></a-button>
 			</template>
 			<template #menuName="{ record, value }">
 				<template v-if="record.type === '2' || record.type === '4' || record.type === '5'">

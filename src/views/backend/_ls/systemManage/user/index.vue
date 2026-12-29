@@ -2,6 +2,7 @@
     <div class="container">
 		<div
 			class="container-left"
+			:class="{ 'is-mobile-collapsed': !deptPanelCollapsed }"
 			:style="{ width: deptPanelCollapsed ? '300px' : '40px' }"
 		>
 			<div class="container-header">
@@ -32,7 +33,7 @@
 		</div>
 		<div class="container-right">
 			<!-- 搜索区域 -->
-	        <a-row :gutter="20">
+	        <a-row :gutter="20" class="search-row">
 	            <a-col>
 	                <a-input-group compact style="width: 400px;">
 	                    <a-select v-model:value="searchConfig.field" style="width: 30%;">
@@ -752,6 +753,113 @@ watch(deptPanelCollapsed, (collapsed) => {
 	.ls-antd-table:hover :deep(.ant-table-body),
 	.ls-antd-table:hover :deep(.ant-table-content) {
 		scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+	}
+}
+
+@media (max-width: 768px) {
+	.container {
+		padding: 8px;
+		height: auto;
+		min-height: calc(100% - 5px);
+		flex-direction: column;
+		box-sizing: border-box;
+	}
+
+	.container-left {
+		width: 100% !important;
+		height: auto !important;
+		max-height: 250px;
+		margin-right: 0;
+		margin-bottom: 10px;
+		display: flex;
+		flex-direction: column;
+		flex-shrink: 0;
+		overflow: hidden;
+		box-sizing: border-box;
+		transition: max-height 0.25s ease;
+	}
+
+	.container-left.is-mobile-collapsed {
+		max-height: 40px;
+	}
+
+	.container-header {
+		height: 40px;
+		padding: 0 48px 0 10px;
+		flex-shrink: 0;
+		box-sizing: border-box;
+	}
+
+	.container-content {
+		height: auto;
+		max-height: 210px;
+		overflow-y: auto;
+		box-sizing: border-box;
+	}
+
+	.container-collapse-btn {
+		top: 20px;
+		right: 8px;
+		width: 28px;
+		height: 28px;
+		border: 1px solid #dfe2e8;
+		border-radius: 50%;
+		transform: translateY(-50%);
+		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+	}
+
+	.container-right {
+		width: 100% !important;
+		height: auto;
+		min-height: 0;
+		padding: 8px;
+		flex: none;
+		overflow: visible;
+		box-sizing: border-box;
+	}
+
+	.search-row {
+		margin-right: 0 !important;
+		margin-left: 0 !important;
+		row-gap: 8px;
+	}
+
+	.search-row > :deep(.ant-col) {
+		flex: 0 0 100%;
+		max-width: 100%;
+		padding-right: 0 !important;
+		padding-left: 0 !important;
+	}
+
+	.search-row :deep(.ant-input-group-wrapper) {
+		width: 100% !important;
+	}
+
+	.search-row :deep(.ant-form-item) {
+		margin-bottom: 0;
+	}
+
+	.search-row :deep(.ant-form-item-row) {
+		flex-wrap: nowrap;
+	}
+
+	.search-row :deep(.ant-form-item-control) {
+		min-width: 0;
+	}
+
+	.search-row :deep(.ant-form-item-control .ant-select) {
+		width: 100% !important;
+	}
+
+	.container-right > :deep(.ant-table-wrapper) {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	.container-right :deep(.ant-pagination) {
+		justify-content: flex-end;
+		flex-wrap: wrap;
+		row-gap: 8px;
 	}
 }
 </style>

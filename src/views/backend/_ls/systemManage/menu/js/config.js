@@ -112,7 +112,7 @@ export const tableColumns = ref([
 		visible: true,
         align: 'center',
         ellipsis: true,
-        width: 110,
+        width: 130,
         fixed: 'right',
     },
 ])

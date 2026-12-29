@@ -2,6 +2,7 @@
 	<a-drawer
 		:title="$t('ls.setting.title')"
 		placement="right"
+		width="min(378px, 100vw)"
 		:open="open"
 		@close="onClose"
 	>
@@ -94,7 +95,7 @@
 			</a-form-item>
 			<a-divider />
 			<a-form-item>
-				<div style="display: flex;justify-content: center;">
+				<div class="drawer-actions">
 					<a-button v-permission="'lspk:ls:config:save'" type="primary" @click="saveDefaultConfig" style="margin: 0 5px;">设为默认</a-button>
 					<a-button type="primary" @click="saveConfig(false)" style="margin: 0 5px;">保存</a-button>
 					<a-button type="primary" @click="saveConfig(true)" danger style="margin: 0 5px;">恢复默认</a-button>
@@ -204,5 +205,16 @@ const onClose = () => {
 	display: flex;
 	justify-content: center;
 	align-items: center;
+}
+
+.drawer-actions {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.drawer-actions :deep(.ant-btn) {
+	margin: 0 !important;
 }
 </style>

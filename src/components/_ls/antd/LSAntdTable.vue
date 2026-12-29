@@ -193,4 +193,17 @@ defineExpose({
 		scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
 	}
 }
+
+/* 触屏设备没有持续 hover，滚动条保持可见 */
+@media (hover: none), (pointer: coarse) {
+	.ls-antd-table :deep(.ant-table-body),
+	.ls-antd-table :deep(.ant-table-content) {
+		scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+	}
+
+	.ls-antd-table :deep(.ant-table-body)::-webkit-scrollbar-thumb,
+	.ls-antd-table :deep(.ant-table-content)::-webkit-scrollbar-thumb {
+		background: rgba(0, 0, 0, 0.2);
+	}
+}
 </style>

@@ -11,18 +11,21 @@
 			v-if="config.menuMode === 'Default'"
 			:systemInfo="systemInfo"
 			:userInfo="userInfo"
+			:menu-click="handleMenuClick"
 			@handleLogout="handleLogout"
 		/>
 		<LayoutTop
 			v-if="config.menuMode === 'Top'"
 			:systemInfo="systemInfo"
 			:userInfo="userInfo"
+			:menu-click="handleMenuClick"
 			@handleLogout="handleLogout"
 		/>
 		<LayoutMix
 			v-if="config.menuMode === 'Grouped'"
 			:systemInfo="systemInfo"
 			:userInfo="userInfo"
+			:menu-click="handleMenuClick"
 			@handleLogout="handleLogout"
 		/>
 	</a-config-provider>
@@ -31,7 +34,7 @@
 <script setup>
 import { reactive, computed, provide, onMounted, ref  } from 'vue'
 import router, { initRouter } from '@/router'
-import { Modal, message } from 'ant-design-vue'
+import { Modal } from 'ant-design-vue'
 import { themeColors } from '@/utils/_ls/theme/color'
 import { messages } from '@/i18n'
 import { useBackendStore } from '@/store/_ls/store'
@@ -204,6 +207,31 @@ const handleLogout = () => {
 			}
     	},
   	})
+}
+
+// 菜单点击
+const handleMenuClick = (item) => {
+	switch (item.type) {
+		// 菜单项 / iframe
+		case '2':
+		case '3':
+			const queryString = item.url.split('?')[1] || ''
+			const params = Object.fromEntries(new URLSearchParams(queryString))
+
+		    router.push({
+		        path: item.url,
+				query: params
+		    })
+			break
+		// 此页面
+		case '4':
+			location.href = item.link && item.link !== '' ? item.link : item.url
+			break
+		// 新页面
+		case '5':
+			window.open(item.link && item.link !== '' ? item.link : item.url, "_blank")
+			break
+	}
 }
 
 // 提供给子组件

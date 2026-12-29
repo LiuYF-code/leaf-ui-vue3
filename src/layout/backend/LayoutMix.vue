@@ -9,6 +9,7 @@
 			}"
 		>
 			<div class="header-left">
+				<MobileMenu :system-name="systemInfo.backendName" :menu-click="menuClick" />
 				<div
 					class="logo"
 					:style="{
@@ -159,6 +160,7 @@ import LSContent from './components/LSContent.vue'
 import PageTabs from './components/LSPageTabs.vue'
 import LSRightDrawer from './components/LSRightDrawer.vue'
 import LSMessagePopover from './components/LSMessagePopover.vue'
+import MobileMenu from './components/LSMobileMenu.vue'
 import { getPath } from '@/utils/_ls/url'
 
 const route = useRoute()
@@ -174,6 +176,11 @@ const props = defineProps({
 	userInfo: {
 		type: Object,
 		default: {},
+	},
+	// 菜单点击事件
+	menuClick: {
+		type: Function,
+		default: null,
 	},
 })
 
@@ -327,40 +334,14 @@ const handleTopMenuClick = (item) => {
 
 	// 一级菜单本身就是页面时直接跳转
 	if (item.type !== '1') {
-		handleMenuClick(item)
+		props.menuClick?.(item)
 	}
 }
 
 // 点击左侧子菜单
 const handleSideMenuClick = (item) => {
 	selectedKeys.value = [item.id]
-	handleMenuClick(item)
-}
-
-// 菜单跳转
-const handleMenuClick = (item) => {
-	switch (item.type) {
-		// 菜单项 / iframe
-		case '2':
-		case '3': {
-			const queryString = item.url.split('?')[1] || ''
-			const params = Object.fromEntries(new URLSearchParams(queryString))
-
-			router.push({
-				path: item.url,
-				query: params,
-			})
-			break
-		}
-		// 此页面
-		case '4':
-			location.href = item.link && item.link !== '' ? item.link : item.url
-			break
-		// 新页面
-		case '5':
-			window.open(item.link && item.link !== '' ? item.link : item.url, '_blank')
-			break
-	}
+	props.menuClick?.(item)
 }
 
 // 左侧菜单展开变化
@@ -576,5 +557,54 @@ const handleRefresh = () => {
 	text-align: center;
 	color: rgba(0, 0, 0, 0.45);
 	font-size: 14px;
+}
+
+@media (max-width: 768px) {
+	.header {
+		height: 56px;
+		padding: 0 10px;
+	}
+
+	.logo {
+		width: auto;
+		height: 56px;
+		margin-right: 4px;
+	}
+
+	.logo img {
+		height: 28px !important;
+	}
+
+	.logo-title,
+	.menu-wrapper,
+	.side-layout {
+		display: none;
+	}
+
+	.header-right :deep(.ant-space) {
+		column-gap: 4px !important;
+	}
+
+	.header-right :deep(.user-name),
+	.header-right :deep(.user-avatar > .anticon) {
+		display: none;
+	}
+
+	.user-avatar {
+		padding: 4px;
+	}
+
+	.breadcrumb-bar {
+		height: 32px;
+		padding: 0 10px;
+	}
+
+	.workspace {
+		width: 100%;
+	}
+
+	.footer {
+		font-size: 12px;
+	}
 }
 </style>

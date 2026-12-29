@@ -218,4 +218,66 @@ const handleLogin = () => {
  	border-radius: 4px;
  	border: 1px solid #eee;
 }
+
+@media (max-width: 576px) {
+	.login-container {
+		height: 100dvh;
+		min-height: 100dvh;
+		padding: 16px;
+		box-sizing: border-box;
+		background-size: cover;
+		background-position: center;
+	}
+
+	.login-card {
+		width: min(360px, 100%);
+		padding: 26px 20px;
+		box-sizing: border-box;
+	}
+
+	.logo {
+		height: auto;
+		min-height: 48px;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.title {
+		margin: 0 0 20px;
+		font-size: 20px;
+		line-height: 1.5;
+		text-align: center;
+		overflow-wrap: anywhere;
+	}
+
+	.captcha-row {
+		align-items: center;
+	}
+
+	.captcha-img {
+		width: 96px;
+		flex-shrink: 0;
+	}
+}
+
+@media (max-width: 360px) {
+	.login-container {
+		padding: 12px;
+	}
+
+	.login-card {
+		padding: 22px 16px;
+	}
+}
+
+@media (max-height: 620px) {
+	.login-container {
+		height: auto;
+		min-height: 100dvh;
+		align-items: flex-start;
+		padding-top: 16px;
+		padding-bottom: max(16px, env(safe-area-inset-bottom));
+		box-sizing: border-box;
+	}
+}
 </style>

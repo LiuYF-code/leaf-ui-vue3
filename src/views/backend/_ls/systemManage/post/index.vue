@@ -106,6 +106,14 @@
                         danger
                     ><DeleteOutlined /></a-button>
                 </a-popconfirm>
+				<a-button
+					class="row-drag-handle"
+					type="text"
+					size="small"
+					title="按住拖动排序"
+					aria-label="拖动排序"
+					@click.stop
+				><HolderOutlined /></a-button>
             </template>
             <template #isDisable="{ record, value }">
                 <a-tag v-if="value === '1'" color="green">是</a-tag>

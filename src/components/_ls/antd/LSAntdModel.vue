@@ -237,4 +237,28 @@ const validEnableDrag = () => {
 	cursor: move;
 	user-select: none;
 }
+
+@media (max-width: 768px) {
+	.ls-modal .ant-modal {
+		width: calc(100vw - 24px) !important;
+		max-width: calc(100vw - 24px);
+		margin: 0 auto;
+		top: 16px !important;
+		padding-bottom: 0;
+	}
+
+	.ls-modal .modal-content {
+		max-height: calc(100dvh - 150px) !important;
+	}
+
+	.ls-modal.full-modal .ant-modal {
+		width: 100vw !important;
+		max-width: 100vw;
+		top: 0 !important;
+	}
+
+	.ls-modal.full-modal .modal-content {
+		max-height: none !important;
+	}
+}
 </style>

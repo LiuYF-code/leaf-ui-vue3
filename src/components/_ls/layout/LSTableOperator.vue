@@ -150,4 +150,28 @@ const handleDropdownMenuClick = ({ key }) => {}
 .table-operator-table {
     margin-top: 10px;
 }
+
+@media (max-width: 768px) {
+	.table-operator-btn-group {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.table-operator-btn-group > * {
+		margin-right: 0;
+	}
+
+	.table-operator-btn-group-right {
+		margin-left: auto;
+		padding: 0;
+		float: none;
+		gap: 4px;
+	}
+
+	.table-operator-btn-group-right > * {
+		margin-left: 0;
+	}
+}
 </style>

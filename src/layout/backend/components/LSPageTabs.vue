@@ -272,4 +272,29 @@ defineExpose({
 	padding: 0 10px;
 	cursor: pointer;
 }
+
+@media (max-width: 768px) {
+	.page-tabs-wrapper {
+		width: calc(100% - 40px);
+		margin-left: 0;
+	}
+
+	:deep(.ant-tabs-nav) {
+		padding-left: 4px;
+	}
+
+	:deep(.ant-tabs-small > .ant-tabs-nav .ant-tabs-tab) {
+		padding: 4px 8px;
+		margin-right: 2px;
+	}
+
+	.tab-icon-right {
+		margin-left: 5px;
+	}
+
+	.page-tag-operate {
+		width: 40px;
+		padding: 0;
+	}
+}
 </style>

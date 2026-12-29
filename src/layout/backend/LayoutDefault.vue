@@ -2,6 +2,7 @@
     <a-layout class="layout">
         <!-- 侧边栏 -->
         <a-layout-sider
+			class="desktop-sider"
             v-model:collapsed="collapsed"
             :theme="globalConfig.menuTheme"
             :trigger="null"
@@ -58,6 +59,7 @@
 			>
                 <!-- 右侧区域顶部左侧 -->
                 <div class="header-left">
+					<MobileMenu :system-name="systemInfo.backendName" :menu-click="menuClick" />
                     <MenuUnfoldOutlined v-if="collapsed" class="trigger" @click="() => (collapsed = !collapsed)"/>
                     <MenuFoldOutlined v-else class="trigger" @click="() => (collapsed = !collapsed)"/>
 					<ReloadOutlined v-if="!globalConfig.enableMultiTab" class="trigger" @click.stop="handleRefresh" style="margin-left: 20px"/>
@@ -142,6 +144,7 @@ import LSContent from './components/LSContent.vue'
 import PageTabs from './components/LSPageTabs.vue'
 import LSRightDrawer from './components/LSRightDrawer.vue'
 import LSMessagePopover from './components/LSMessagePopover.vue'
+import MobileMenu from './components/LSMobileMenu.vue'
 import { getPath } from '@/utils/_ls/url'
 
 const route = useRoute()
@@ -157,6 +160,11 @@ const props = defineProps({
 	userInfo: {
 		type: Object,
 		default: {},
+	},
+	// 菜单点击事件
+	menuClick: {
+		type: Function,
+		default: null,
 	},
 })
 
@@ -227,27 +235,7 @@ watch(
 
 // 菜单点击
 const handleMenuClick = (item) => {
-	switch (item.type) {
-		// 菜单项 / iframe
-		case '2':
-		case '3':
-			const queryString = item.url.split('?')[1] || ''
-			const params = Object.fromEntries(new URLSearchParams(queryString))
-
-		    router.push({
-		        path: item.url,
-				query: params
-		    })
-			break
-		// 此页面
-		case '4':
-			location.href = item.link && item.link !== '' ? item.link : item.url
-			break
-		// 新页面
-		case '5':
-			window.open(item.link && item.link !== '' ? item.link : item.url, "_blank")
-			break
-	}
+	props.menuClick?.(item)
 }
 
 // 菜单展开变化
@@ -399,5 +387,50 @@ const handleRefresh = () => {
 
 .user-name {
     margin-left: 8px;
+}
+
+@media (max-width: 768px) {
+	.desktop-sider {
+		display: none !important;
+	}
+
+	.header {
+		height: 56px;
+		padding: 0 10px;
+	}
+
+	.header-left {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.header-left .trigger {
+		display: none;
+	}
+
+	.breadcrumb {
+		margin-left: 6px;
+		overflow: hidden;
+		white-space: nowrap;
+	}
+
+	.header-right :deep(.ant-space) {
+		column-gap: 4px !important;
+	}
+
+	.header-right :deep(.user-name),
+	.header-right :deep(.user-avatar > .anticon) {
+		display: none;
+	}
+
+	.user-avatar {
+		padding: 4px;
+	}
+
+	.footer {
+		width: 100% !important;
+		padding: 10px;
+		font-size: 12px;
+	}
 }
 </style>

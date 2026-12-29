@@ -6,7 +6,7 @@
 				角色列表
 			</div>
 			<div class="container-content">
-				<a-row :gutter="20">
+				<a-row :gutter="20" class="role-search-row">
             		<a-col>
 						<a-form-item label="ID">
 		                    <a-input v-model:value="searchParams.id" />
@@ -968,5 +968,154 @@ const isCheckTableRow = () => {
 
 :deep(.ant-table-tbody > .table-row-user:hover) {
   cursor: pointer;
+}
+
+@media (max-width: 768px) {
+	.container {
+		padding: 8px;
+		height: auto;
+		min-height: calc(100% - 5px);
+		flex-direction: column;
+		gap: 10px;
+		box-sizing: border-box;
+	}
+
+	.container-left {
+		width: 100%;
+		height: auto;
+		margin-right: 0;
+		flex: none;
+		box-sizing: border-box;
+	}
+
+	.container-left > .container-content {
+		height: auto;
+		overflow: visible;
+		box-sizing: border-box;
+	}
+
+	.role-search-row {
+		margin-right: 0 !important;
+		margin-left: 0 !important;
+		row-gap: 8px;
+	}
+
+	.role-search-row > :deep(.ant-col) {
+		flex: 0 0 100%;
+		max-width: 100%;
+		padding-right: 0 !important;
+		padding-left: 0 !important;
+	}
+
+	.role-search-row :deep(.ant-form-item) {
+		margin-bottom: 0;
+	}
+
+	.role-search-row :deep(.ant-form-item-row) {
+		flex-wrap: nowrap;
+	}
+
+	.container-left :deep(.ant-table-body) {
+		max-height: 360px;
+	}
+
+	.container-right {
+		width: 100%;
+		height: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		box-sizing: border-box;
+	}
+
+	.container-right-top {
+		width: 100%;
+		height: auto;
+		max-height: 420px;
+		overflow: hidden;
+		flex-shrink: 0;
+		box-sizing: border-box;
+	}
+
+	.container-right-top > .container-header {
+		height: auto;
+		min-height: 40px;
+		padding: 8px 10px;
+		flex-wrap: wrap;
+		gap: 8px;
+		line-height: normal;
+		box-sizing: border-box;
+	}
+
+	.container-right-top .container-header-btn {
+		width: 100%;
+		height: auto;
+		margin-left: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.container-right-top .container-header-btn :deep(.ant-input-affix-wrapper) {
+		width: 100% !important;
+		margin-left: 0 !important;
+	}
+
+	.container-right-top .container-header-btn :deep(.ant-btn) {
+		margin-left: 0 !important;
+	}
+
+	.container-right-top > .container-content {
+		height: auto;
+		max-height: 340px;
+		overflow-y: auto;
+		box-sizing: border-box;
+	}
+
+	.container-right-bottom {
+		width: 100%;
+		height: 520px;
+		margin-top: 0;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		box-sizing: border-box;
+	}
+
+	.container-right-bottom > .container-header {
+		height: auto;
+		min-height: 40px;
+		padding: 8px 10px;
+		flex-wrap: wrap;
+		gap: 6px 8px;
+		line-height: normal;
+		flex-shrink: 0;
+		box-sizing: border-box;
+	}
+
+	.container-header-desc {
+		margin-left: 0;
+	}
+
+	.container-right-bottom .container-header-btn {
+		width: 100%;
+		height: auto;
+		margin-left: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.container-right-bottom .container-header-btn :deep(.ant-btn) {
+		margin-left: 0 !important;
+	}
+
+	.container-right-bottom > .container-content {
+		height: auto;
+		min-height: 0;
+		flex: 1;
+		overflow: hidden;
+		box-sizing: border-box;
+	}
 }
 </style>

@@ -90,7 +90,7 @@ const props = defineProps({
 		default: 'middle',
 	},
 	disabled: {
-		type: String,
+		type: Boolean,
 		default: false,
 	},
 })

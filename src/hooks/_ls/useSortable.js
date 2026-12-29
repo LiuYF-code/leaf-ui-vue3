@@ -26,8 +26,13 @@ export function useSortable(domSelector, handleEnd, handleFilter) {
 	  	sortableInstance = Sortable.create(tbody, {
 	  	  	// 动画时长
 			animation: 200,
-			// 拖拽手柄，设置为整行
-	  	  	handle: '.ant-table-row',
+			// // 拖拽手柄，设置为整行
+	  	  	// handle: '.ant-table-row',
+			// 仅通过专用手柄拖拽，避免拦截表格触摸滚动
+	  	  	handle: '.row-drag-handle',
+			// 触摸移动超过阈值后才进入拖拽
+			touchStartThreshold: 5,
+			fallbackTolerance: 8,
 			// 拖拽时的占位符样式类名
 	  	  	ghostClass: 'sortable-ghost',
 			// 被选中的项的样式类名

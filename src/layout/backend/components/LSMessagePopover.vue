@@ -5,6 +5,7 @@
         trigger="click"
         placement="bottomRight"
         overlay-class-name="system-message-popover"
+		:overlay-style="{ maxWidth: 'calc(100vw - 24px)' }"
         :arrow="false"
         @openChange="handleOpenChange"
     >
@@ -230,7 +231,7 @@ const getTypeColor = (type) => {
 
 <style scoped>
 .message-container {
-    width: 430px;
+	width: min(430px, calc(100vw - 48px));
     background: #fff;
 }
 
@@ -258,7 +259,7 @@ const getTypeColor = (type) => {
 }
 
 .message-list {
-    height: 430px;
+	height: min(430px, calc(100dvh - 230px));
     overflow-y: auto;
     overflow-x: hidden;
 }
@@ -355,5 +356,19 @@ const getTypeColor = (type) => {
 
 .detail-content :deep(img) {
     max-width: 100%;
+}
+
+@media (max-width: 576px) {
+	.message-item {
+		padding: 12px 4px;
+	}
+
+	.message-time {
+		display: none;
+	}
+
+	.message-content {
+		max-height: 76px;
+	}
 }
 </style>
