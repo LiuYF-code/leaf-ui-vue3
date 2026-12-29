@@ -84,7 +84,7 @@ import { get, update, add } from '@/api/backend/_ls/systemManage/role'
 
 const props = defineProps({
     id: {
-        type: String,
+        type: [String, Number],
         default: ''
     },
     type: {

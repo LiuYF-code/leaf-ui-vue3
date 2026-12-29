@@ -124,7 +124,7 @@ import { getPage as getUserPage } from '@/api/backend/_ls/systemManage/user'
 
 const props = defineProps({
     id: {
-        type: String,
+        type: [String, Number],
         default: ''
     },
     type: {

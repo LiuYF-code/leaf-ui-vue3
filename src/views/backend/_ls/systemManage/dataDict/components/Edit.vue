@@ -68,7 +68,7 @@ import { get, update, add } from '@/api/backend/_ls/systemManage/dataDict'
 
 const props = defineProps({
     id: {
-        type: String,
+        type: [String, Number],
         default: ''
     },
     type: {

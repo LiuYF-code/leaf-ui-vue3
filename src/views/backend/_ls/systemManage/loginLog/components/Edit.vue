@@ -108,7 +108,7 @@ import { get, update, add } from '@/api/backend/_ls/systemManage/loginLog'
 
 const props = defineProps({
     id: {
-        type: String,
+        type: [String, Number],
         default: ''
     }
 })

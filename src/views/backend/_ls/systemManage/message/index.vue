@@ -76,29 +76,31 @@
             @rowClick="handleRowClick"
         >
             <template #action="{ record }">
-                <a-button
-                    v-permission.disable="'lspk:ls:message:get'"
-                    type="link"
-                    size="small"
-                    title="查看"
-                    @click="handleEdit('view', record.id)"
-                ><EyeOutlined /></a-button>
-                <a-button
-                    v-permission.disable="'lspk:ls:message:update'"
-                    type="link"
-                    size="small"
-                    title="编辑"
-                    @click="handleEdit('update', record.id)"
-                ><EditOutlined /></a-button>
-                <a-popconfirm title="确定删除该项？" @confirm="handleDelete(record.id)" @cancel="" ok-text="确定" cancel-text="取消">
-                    <a-button
-                        v-permission.disable="'lspk:ls:message:delete'"
-                        type="link"
-                        size="small"
-                        title="删除"
-                        danger
-                    ><DeleteOutlined /></a-button>
-                </a-popconfirm>
+            	<LSActionCell>
+	                <a-button
+	                    v-permission.disable="'lspk:ls:message:get'"
+	                    type="link"
+	                    size="small"
+	                    title="查看"
+	                    @click="handleEdit('view', record.id)"
+	                ><EyeOutlined /></a-button>
+	                <a-button
+	                    v-permission.disable="'lspk:ls:message:update'"
+	                    type="link"
+	                    size="small"
+	                    title="编辑"
+	                    @click="handleEdit('update', record.id)"
+	                ><EditOutlined /></a-button>
+	                <a-popconfirm title="确定删除该项？" @confirm="handleDelete(record.id)" @cancel="" ok-text="确定" cancel-text="取消">
+	                    <a-button
+	                        v-permission.disable="'lspk:ls:message:delete'"
+	                        type="link"
+	                        size="small"
+	                        title="删除"
+	                        danger
+	                    ><DeleteOutlined /></a-button>
+	                </a-popconfirm>
+            	</LSActionCell>
             </template>
 			<template #status="{ value }">
 				<template v-if="value === '1'">正常</template>
@@ -139,6 +141,7 @@ import { getDict } from '@/api/backend/_ls/systemManage/dataDict'
 
 // 组件
 import { AntdIcon, AntdTable, LSTableOperator } from '@/components/_ls/ls-components'
+import LSActionCell from '@/components/_ls/antd/LSActionCell.vue'
 import Edit from './components/Edit.vue'
 
 // 路由

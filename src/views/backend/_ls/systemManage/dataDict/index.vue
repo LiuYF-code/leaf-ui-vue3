@@ -62,39 +62,39 @@
             }"
             :rowClassName="rowClassName"
             @change="handleTableChange"
-            @rowClick="handleRowClick"
-        >
+            @rowClick="handleRowClick">
             <template #action="{ record }">
-                <a-button
-                    v-permission.disable="'lspk:ls:dataDict:get'"
-                    type="link"
-                    size="small"
-                    title="查看"
-                    @click="handleEdit('view', record.id)"
-                ><EyeOutlined /></a-button>
-                <a-button
-                    v-permission.disable="'lspk:ls:dataDict:update'"
-                    type="link"
-                    size="small"
-                    title="编辑"
-                    @click="handleEdit('update', record.id)"
-                ><EditOutlined /></a-button>
-                <a-popconfirm title="确定删除该项？" @confirm="handleDelete(record.id)" @cancel="" ok-text="确定" cancel-text="取消">
-                    <a-button
-                        v-permission.disable="'lspk:ls:dataDict:delete'"
-                        type="link"
-                        size="small"
-                        title="删除"
-                        danger
-                    ><DeleteOutlined /></a-button>
-                </a-popconfirm>
-				<a-button
-                    v-permission.disable="'lspk:ls:dataDict:item:get'"
-                    type="link"
-                    size="small"
-                    title="编辑"
-                    @click="handleItem(record)"
-                >[数据字典项]</a-button>
+            	<LSActionCell>
+	                <a-button
+	                    v-permission.disable="'lspk:ls:dataDict:get'"
+	                    type="link"
+	                    size="small"
+	                    title="查看"
+	                    @click="handleEdit('view', record.id)"
+	                ><EyeOutlined /></a-button>
+	                <a-button
+	                    v-permission.disable="'lspk:ls:dataDict:update'"
+	                    type="link"
+	                    size="small"
+	                    title="编辑"
+	                    @click="handleEdit('update', record.id)"
+	                ><EditOutlined /></a-button>
+	                <a-popconfirm title="确定删除该项？" @confirm="handleDelete(record.id)" @cancel="" ok-text="确定" cancel-text="取消">
+	                    <a-button
+	                        v-permission.disable="'lspk:ls:dataDict:delete'"
+	                        type="link"
+	                        size="small"
+	                        title="删除"
+	                        danger
+	                    ><DeleteOutlined /></a-button>
+	                </a-popconfirm>
+					<a-button
+	                    v-permission.disable="'lspk:ls:dataDict:item:get'"
+	                    type="link"
+	                    size="small"
+	                    @click="handleItem(record)"
+	                >[数据字典项]</a-button>
+            	</LSActionCell>
             </template>
 			<template #isEnable="{ record, value }">
 				<a-tag v-if="value === '1'" color="green">是</a-tag>
@@ -135,6 +135,7 @@ import { getPage, del } from '@/api/backend/_ls/systemManage/dataDict'
 
 // 组件
 import { AntdIcon, AntdTable, LSTableOperator } from '@/components/_ls/ls-components'
+import LSActionCell from '@/components/_ls/antd/LSActionCell.vue'
 import Edit from './components/Edit.vue'
 import Item from './components/Item.vue'
 

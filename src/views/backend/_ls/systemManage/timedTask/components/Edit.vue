@@ -130,7 +130,7 @@ import LSCronEditor from '@/components/_ls/common/LSCronEditor/index.vue'
 
 const props = defineProps({
     id: {
-        type: String,
+        type: [String, Number],
         default: ''
     },
     type: {

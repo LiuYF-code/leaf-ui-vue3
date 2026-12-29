@@ -105,7 +105,7 @@ import { get } from '@/api/backend/_ls/systemManage/timedTaskLog'
 
 const props = defineProps({
     id: {
-        type: String,
+        type: [String, Number],
         default: ''
     },
     type: {

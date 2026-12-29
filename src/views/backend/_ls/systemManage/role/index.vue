@@ -244,7 +244,9 @@
 							        </template>
 								</template>
 								<template v-else-if="dataIndex === 'action'">
-									<a-button type="link" size="small" title="查看" @click.stop="handleUserView(record)"><EyeOutlined /></a-button>
+									<LSActionCell>
+										<a-button type="link" size="small" title="查看" @click.stop="handleUserView(record)"><EyeOutlined /></a-button>
+									</LSActionCell>
 								</template>
 							</template>
 							<template #customFilterDropdown="{ setSelectedKeys, selectedKeys, column }">
@@ -321,6 +323,7 @@ import { getMenuIdListByRoleId, saveRoleMenuByRoleId } from '@/api/backend/_ls/s
 
 // 组件
 import { AntdTable, LSTableOperator } from '@/components/_ls/ls-components'
+import LSActionCell from '@/components/_ls/antd/LSActionCell.vue'
 import Edit from './components/Edit.vue'
 import UserModel from './components/UserModel.vue'
 import UserEdit from '../user/components/Edit.vue'
@@ -464,6 +467,7 @@ const userTableColumns = computed(() => [
     },
 	{
 		key: 'action',
+		className: 'ls-action-column',
 		dataIndex: 'action',
 		title: '查看',
 		align: 'center',

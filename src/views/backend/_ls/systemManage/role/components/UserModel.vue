@@ -61,14 +61,15 @@
 		            @change="handleTableChange"
 		        	rowClassName="table-row-user"
 					:rowSelection="rowSelection"
-		        	@rowClick="handleUserRowClick"
-		        >
+		        	@rowClick="handleUserRowClick">
 					<template #isDisable="{ record }">
 						<span v-if="record.isDisable === '1'" style="color: red;">是</span>
 						<span v-else style="color: green;">否</span>
 					</template>
 					<template #action="{ record }">
-						<a-button type="link" size="small" title="查看" @click.stop="handleUserView(record)"><EyeOutlined /></a-button>
+						<LSActionCell>
+							<a-button type="link" size="small" title="查看" @click.stop="handleUserView(record)"><EyeOutlined /></a-button>
+						</LSActionCell>
 					</template>
 		        </AntdTable>
 				<UserEdit
@@ -89,6 +90,7 @@
 <script setup>
 import { ref, computed, defineEmits } from 'vue'
 import { AntdModel } from '@/components/_ls/ls-components'
+import LSActionCell from '@/components/_ls/antd/LSActionCell.vue'
 import { message } from 'ant-design-vue'
 
 // 工具类
@@ -108,7 +110,7 @@ import UserEdit from '../../user/components/Edit.vue'
 
 const props = defineProps({
     id: {
-        type: String,
+        type: [String, Number],
         default: ''
     },
     roleName: {
@@ -192,6 +194,7 @@ const tableColumns = computed(() => [
     },
 	{
 		key: 'action',
+		className: 'ls-action-column',
 		dataIndex: 'action',
 		title: '查看',
 		align: 'center',

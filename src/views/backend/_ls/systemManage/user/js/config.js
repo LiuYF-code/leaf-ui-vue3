@@ -144,6 +144,7 @@ export const tableColumns = ref([
 	{
         title: '操作',
         key: 'action',
+        className: 'ls-action-column',
 		visible: true,
         align: 'center',
         ellipsis: true,

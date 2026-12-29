@@ -565,4 +565,72 @@ const handleDelete = (file) => {
     color: #999;
     flex-shrink: 0;
 }
+
+@media (max-width: 768px) {
+	.container {
+		height: auto;
+		min-height: calc(100% - 20px);
+		padding: 8px;
+		box-sizing: border-box;
+	}
+
+	.log-layout {
+		height: auto;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.tree-panel {
+		width: 100%;
+		height: clamp(240px, 40dvh, 340px);
+		flex: none;
+		box-sizing: border-box;
+	}
+
+	.preview-panel {
+		width: 100%;
+		height: clamp(360px, 62dvh, 620px);
+		flex: none;
+		box-sizing: border-box;
+	}
+
+	.panel-header {
+		height: auto;
+		min-height: 45px;
+		padding: 8px 10px;
+		flex-wrap: wrap;
+		gap: 6px 10px;
+		line-height: 1.5;
+		box-sizing: border-box;
+	}
+
+	.panel-header > span {
+		min-width: 0;
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+
+	.panel-header :deep(.ant-tag) {
+		max-width: 100%;
+		margin-left: 4px !important;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.panel-header :deep(.ant-space) {
+		margin-left: auto;
+	}
+
+	.panel-body {
+		min-height: 0;
+	}
+
+	.log-preview {
+		padding: 12px;
+		font-size: 12px;
+		line-height: 1.65;
+	}
+}
 </style>

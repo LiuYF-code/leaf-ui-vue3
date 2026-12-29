@@ -34,7 +34,9 @@
 			class="ls-antd-table table-striped"
         >
 			<template #action="{ record }">
-    			<a-button type="link" size="small" title="编辑" @click="handleEdit(record)"><EditOutlined /></a-button>
+				<LSActionCell>
+    				<a-button type="link" size="small" title="编辑" @click="handleEdit(record)"><EditOutlined /></a-button>
+				</LSActionCell>
 			</template>
         </AntdTable>
     </div>
@@ -56,6 +58,7 @@ import { getDBTableInfo } from '@/api/backend/_ls/developer/codeGeneration.js'
 
 // 组件
 import { AntdTable } from '@/components/_ls/ls-components'
+import LSActionCell from '@/components/_ls/antd/LSActionCell.vue'
 
 // 路由
 const route = useRoute()

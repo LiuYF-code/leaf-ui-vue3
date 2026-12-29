@@ -160,53 +160,54 @@
 	        >
 	            <template #bodyCell="{ column: { key, dataIndex }, record, value }">
 	                <template v-if="key === 'action'">
-	                    <a-button
-							v-permission.disable="'lspk:ls:user:get'"
-							type="link"
-							size="small"
-							title="查看"
-							@click="handleEdit('view', record)"
-						><EyeOutlined/></a-button>
-	        			<a-button
-							v-permission.disable="'lspk:ls:user:update'"
-							v-if="record.id !== '1'"
-							type="link"
-							size="small"
-							title="编辑"
-							@click="handleEdit('update', record)"
-						><EditOutlined/></a-button>
-	        			<a-popconfirm
-							v-if="record.id !== '1'"
-							title="确定删除该项？"
-							@confirm="handleDelete(record.id)"
-							@cancel=""
-							ok-text="确定"
-							cancel-text="取消"
-						>
-	        				<a-button
-								v-permission.disable="'lspk:ls:user:delete'"
+						<LSActionCell>
+		                    <a-button
+								v-permission.disable="'lspk:ls:user:get'"
 								type="link"
 								size="small"
-								title="删除"
-								danger
-							><DeleteOutlined/></a-button>
-	        			</a-popconfirm>
-						<a-popover
-							v-if="record.id !== '1'"
-							trigger="click"
-						>
-						    <template #content>
-								<a-input-password v-model:value="password" placeholder="请输入新密码" size="small" style="width: 130px;" />
-						      	<a-button type="link" @click="handleResetPwdSave(record.id)" size="small">保存</a-button>
-						    </template>
-	        				<a-button
-								v-permission.disable="'lspk:ls:user:update:resetPwd'"
+								title="查看"
+								@click="handleEdit('view', record)"
+							><EyeOutlined/></a-button>
+		        			<a-button
+								v-permission.disable="'lspk:ls:user:update'"
+								v-if="record.id !== '1'"
 								type="link"
 								size="small"
-								title="重置密码"
-								@click="handleResetPwd(record)"
-							>[重置密码]</a-button>
-						</a-popover>
+								title="编辑"
+								@click="handleEdit('update', record)"
+							><EditOutlined/></a-button>
+		        			<a-popconfirm
+								v-if="record.id !== '1'"
+								title="确定删除该项？"
+								@confirm="handleDelete(record.id)"
+								@cancel=""
+								ok-text="确定"
+								cancel-text="取消"
+							>
+		        				<a-button
+									v-permission.disable="'lspk:ls:user:delete'"
+									type="link"
+									size="small"
+									title="删除"
+									danger
+								><DeleteOutlined/></a-button>
+		        			</a-popconfirm>
+							<a-popover
+								v-if="record.id !== '1'"
+								trigger="click"
+							>
+							    <template #content>
+									<a-input-password v-model:value="password" placeholder="请输入新密码" size="small" style="width: 130px;" />
+							      	<a-button type="link" @click="handleResetPwdSave(record.id)" size="small">保存</a-button>
+							    </template>
+		        				<a-button
+									v-permission.disable="'lspk:ls:user:update:resetPwd'"
+									type="link"
+									size="small"
+									@click="handleResetPwd(record)"
+								>[重置密码]</a-button>
+							</a-popover>
+						</LSActionCell>
 	                </template>
 	                <template v-else-if="dataIndex === 'avatar'">
 						<a-image v-if="value" :width="32" :src="value" />
@@ -262,6 +263,7 @@ import { getList as getPostList } from '@/api/backend/_ls/systemManage/post'
 
 // 组件
 import { AntdIcon, LSTableOperator } from '@/components/_ls/ls-components'
+import LSActionCell from '@/components/_ls/antd/LSActionCell.vue'
 import Edit from './components/Edit.vue'
 
 // 组件显示开关

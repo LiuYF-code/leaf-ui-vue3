@@ -86,36 +86,37 @@
             @rowClick="handleRowClick"
         >
             <template #action="{ record }">
-                <a-button
-                    v-permission.disable="'lspk:ls:dept:get'"
-                    type="link"
-                    size="small"
-                    title="查看"
-                    @click="handleEdit('view', record.id)"
-                ><EyeOutlined /></a-button>
-                <a-button
-                    v-permission.disable="'lspk:ls:dept:update'"
-                    type="link"
-                    size="small"
-                    title="编辑"
-                    @click="handleEdit('update', record.id)"
-                ><EditOutlined /></a-button>
-                <a-popconfirm title="确定删除该项？" @confirm="handleDelete(record.id)" @cancel="" ok-text="确定" cancel-text="取消">
-                    <a-button
-                        v-permission.disable="'lspk:ls:dept:delete'"
-                        type="link"
-                        size="small"
-                        title="删除"
-                        danger
-                    ><DeleteOutlined /></a-button>
-                </a-popconfirm>
-				<a-button
-                    v-permission.disable="'lspk:ls:dept:add'"
-                    type="link"
-                    size="small"
-                    title="编辑"
-                    @click="handleEdit('add', record.id)"
-                >[添加下级]</a-button>
+            	<LSActionCell>
+	                <a-button
+	                    v-permission.disable="'lspk:ls:dept:get'"
+	                    type="link"
+	                    size="small"
+	                    title="查看"
+	                    @click="handleEdit('view', record.id)"
+	                ><EyeOutlined /></a-button>
+	                <a-button
+	                    v-permission.disable="'lspk:ls:dept:update'"
+	                    type="link"
+	                    size="small"
+	                    title="编辑"
+	                    @click="handleEdit('update', record.id)"
+	                ><EditOutlined /></a-button>
+	                <a-popconfirm title="确定删除该项？" @confirm="handleDelete(record.id)" @cancel="" ok-text="确定" cancel-text="取消">
+	                    <a-button
+	                        v-permission.disable="'lspk:ls:dept:delete'"
+	                        type="link"
+	                        size="small"
+	                        title="删除"
+	                        danger
+	                    ><DeleteOutlined /></a-button>
+	                </a-popconfirm>
+					<a-button
+	                    v-permission.disable="'lspk:ls:dept:add'"
+	                    type="link"
+	                    size="small"
+	                    @click="handleEdit('add', record.id)"
+	                >[添加下级]</a-button>
+            	</LSActionCell>
             </template>
             <template #isDisable="{ record, value }">
                 <a-tag v-if="value === '1'" color="green">是</a-tag>
@@ -151,6 +152,7 @@ import { getPage as getUserPage } from '@/api/backend/_ls/systemManage/user'
 
 // 组件
 import { AntdTable, LSTableOperator } from '@/components/_ls/ls-components'
+import LSActionCell from '@/components/_ls/antd/LSActionCell.vue'
 import Edit from './components/Edit.vue'
 
 // 加载

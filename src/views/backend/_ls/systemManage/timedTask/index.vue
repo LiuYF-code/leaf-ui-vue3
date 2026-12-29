@@ -93,45 +93,47 @@
             @rowClick="handleRowClick"
         >
             <template #action="{ record }">
-                <a-button
-                    v-permission.disable="'lspk:ls:timedTask:get'"
-					type="link"
-					size="small"
-					title="查看"
-					@click="handleEdit('view', record.id)"
-				><EyeOutlined /></a-button>
-                <a-button
-                    v-permission.disable="'lspk:ls:timedTask:update'"
-					type="link"
-					size="small"
-					title="编辑"
-					@click="handleEdit('update', record.id)"
-				><EditOutlined /></a-button>
-                <a-popconfirm title="确定删除该项？" @confirm="handleDelete(record.id)" @cancel="" ok-text="确定" cancel-text="取消">
-                    <a-button
-                   		v-permission.disable="'lspk:ls:timedTask:delete'"
+            	<LSActionCell>
+	                <a-button
+	                    v-permission.disable="'lspk:ls:timedTask:get'"
 						type="link"
 						size="small"
-						title="删除"
-						danger
-					><DeleteOutlined /></a-button>
-                </a-popconfirm>
-                <a-button
-               		v-permission.disable="'lspk:ls:timedTask:exec'"
-					type="link"
-					size="small"
-					@click="handleExecute(record.id)"
-				>[执行]</a-button>
-                <a-button
-               		v-permission="'lspk:ls:timedTask:log:get'"
-					type="link"
-					size="small"
-					@click="() => {
-						router.push({
-							path: `/backend/ls/systemManage/timedTaskLog/${record.id}`
-						})
-					}"
-				>[日志]</a-button>
+						title="查看"
+						@click="handleEdit('view', record.id)"
+					><EyeOutlined /></a-button>
+	                <a-button
+	                    v-permission.disable="'lspk:ls:timedTask:update'"
+						type="link"
+						size="small"
+						title="编辑"
+						@click="handleEdit('update', record.id)"
+					><EditOutlined /></a-button>
+	                <a-popconfirm title="确定删除该项？" @confirm="handleDelete(record.id)" @cancel="" ok-text="确定" cancel-text="取消">
+	                    <a-button
+	                   		v-permission.disable="'lspk:ls:timedTask:delete'"
+							type="link"
+							size="small"
+							title="删除"
+							danger
+						><DeleteOutlined /></a-button>
+	                </a-popconfirm>
+	                <a-button
+	               		v-permission.disable="'lspk:ls:timedTask:exec'"
+						type="link"
+						size="small"
+						@click="handleExecute(record.id)"
+					>[执行]</a-button>
+	                <a-button
+	               		v-permission="'lspk:ls:timedTask:log:get'"
+						type="link"
+						size="small"
+						@click="() => {
+							router.push({
+								path: `/backend/ls/systemManage/timedTaskLog/${record.id}`
+							})
+						}"
+					>[日志]</a-button>
+            	</LSActionCell>
             </template>
 			<template #status="{ value }">
 				<span v-if="value === '1'" style="color: green;">启动</span>
@@ -180,7 +182,8 @@ import { useTableHeight } from '@/hooks/_ls/useTableHeight'
 import { getPage, del, execute } from '@/api/backend/_ls/systemManage/timedTask'
 
 // 组件
-import { AntdIcon, AntdTable, LSTableOperator } from '@/components/_ls/ls-components'
+import { AntdTable, LSTableOperator } from '@/components/_ls/ls-components'
+import LSActionCell from '@/components/_ls/antd/LSActionCell.vue'
 import Edit from './components/Edit.vue'
 
 // 路由

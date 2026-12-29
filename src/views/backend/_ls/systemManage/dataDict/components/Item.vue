@@ -39,41 +39,42 @@
 		            :scroll="{
 		                x: 100,
 						y: tableHeight
-		            }"
-		        >
+		            }">
 		            <template #action="{ record }">
-						<template v-if="isEditing(record)">
-		                    <a-button
-		                        type="link"
-		                        size="small"
-		                        :loading="saving"
-		                        @click="handleSave"
-		                    ><SaveOutlined />{{ editType === 'add' ? '新增' : '保存' }}</a-button>
-		                    <a-button
-		                        type="link"
-		                        size="small"
-		                        :loading="saving"
-		                        @click="handleCancel"
-		                    >取消</a-button>
-		                </template>
-		                <template v-else>
-							<a-button
-			                    v-permission="'lspk:ls:dataDict:item:update'"
-			                    type="link"
-			                    size="small"
-			                    title="编辑"
-			                    @click="handleEdit('edit', record)"
-			                ><EditOutlined /></a-button>
-			                <a-popconfirm title="确定删除该项？" @confirm="handleDelete(record.id)" @cancel="" ok-text="确定" cancel-text="取消">
+		            	<LSActionCell>
+							<template v-if="isEditing(record)">
 			                    <a-button
-			                        v-permission="'lspk:ls:dataDict:item:delete'"
 			                        type="link"
 			                        size="small"
-			                        title="删除"
-			                        style="color: #f5222d;"
-			                    ><DeleteOutlined /></a-button>
-			                </a-popconfirm>
-						</template>
+			                        :loading="saving"
+			                        @click="handleSave"
+			                    ><SaveOutlined />{{ editType === 'add' ? '新增' : '保存' }}</a-button>
+			                    <a-button
+			                        type="link"
+			                        size="small"
+			                        :loading="saving"
+			                        @click="handleCancel"
+			                    >取消</a-button>
+			                </template>
+			                <template v-else>
+								<a-button
+				                    v-permission="'lspk:ls:dataDict:item:update'"
+				                    type="link"
+				                    size="small"
+				                    title="编辑"
+				                    @click="handleEdit('edit', record)"
+				                ><EditOutlined /></a-button>
+				                <a-popconfirm title="确定删除该项？" @confirm="handleDelete(record.id)" @cancel="" ok-text="确定" cancel-text="取消">
+				                    <a-button
+				                        v-permission="'lspk:ls:dataDict:item:delete'"
+				                        type="link"
+				                        size="small"
+				                        title="删除"
+				                        style="color: #f5222d;"
+				                    ><DeleteOutlined /></a-button>
+				                </a-popconfirm>
+							</template>
+		            	</LSActionCell>
 		            </template>
 					<!-- ID -->
 		            <template #id="{ value }">
@@ -159,6 +160,7 @@
 <script setup>
 import { ref, computed, nextTick, onBeforeUnmount, h } from 'vue'
 import { AntdModel } from '@/components/_ls/ls-components'
+import LSActionCell from '@/components/_ls/antd/LSActionCell.vue'
 import { message, Tooltip } from 'ant-design-vue'
 import { QuestionCircleOutlined } from '@ant-design/icons-vue'
 
@@ -173,7 +175,7 @@ import { AntdIcon, AntdTable, LSTableOperator } from '@/components/_ls/ls-compon
 
 const props = defineProps({
     id: {
-        type: String,
+        type: [String, Number],
         default: ''
     },
     dictName: {
@@ -289,6 +291,7 @@ const tableColumns = computed(() => [
     },
 	{
 		key: 'action',
+		className: 'ls-action-column',
 		dataIndex: 'action',
 		title: '操作',
 		align: 'center',

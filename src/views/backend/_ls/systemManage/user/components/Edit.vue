@@ -280,7 +280,7 @@ import LSUploadImage from '@/components/_ls/common/LSUploadImage.vue'
 
 const props = defineProps({
 	id: {
-		type: String,
+		type: [String, Number],
 		default: ''
 	},
 	type: {

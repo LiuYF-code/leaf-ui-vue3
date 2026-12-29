@@ -114,7 +114,7 @@ import UserModel from './UserModel.vue'
 
 const props = defineProps({
     id: {
-        type: Number,
+        type: [String, Number],
         default: ''
     },
     type: {

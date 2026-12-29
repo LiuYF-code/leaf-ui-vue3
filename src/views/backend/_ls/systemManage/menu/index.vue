@@ -100,37 +100,31 @@
 			@rowClick="handleRowClick"
         >
 			<template #action="{ record }">
-				<a-button
-                    v-permission.disable="'lspk:ls:menu:get'"
-					type="link"
-					size="small"
-					title="查看"
-					@click="handleEdit('view', record.id)"
-				><EyeOutlined /></a-button>
-    			<a-button
-                    v-permission.disable="'lspk:ls:menu:update'"
-					type="link"
-					size="small"
-					title="编辑"
-					@click="handleEdit('update', record.id)"
-				><EditOutlined /></a-button>
-    			<a-popconfirm title="确定删除该项？" @confirm="handleDelete(record.id)" @cancel="" ok-text="确定" cancel-text="取消">
-    				<a-button
-                    	v-permission.disable="'lspk:ls:menu:delete'"
+				<LSActionCell sortable>
+					<a-button
+	                    v-permission.disable="'lspk:ls:menu:get'"
 						type="link"
 						size="small"
-						title="删除"
-						danger
-					><DeleteOutlined /></a-button>
-    			</a-popconfirm>
-				<a-button
-					class="row-drag-handle"
-					type="text"
-					size="small"
-					title="按住拖动排序"
-					aria-label="拖动排序"
-					@click.stop
-				><HolderOutlined /></a-button>
+						title="查看"
+						@click="handleEdit('view', record.id)"
+					><EyeOutlined /></a-button>
+	    			<a-button
+	                    v-permission.disable="'lspk:ls:menu:update'"
+						type="link"
+						size="small"
+						title="编辑"
+						@click="handleEdit('update', record.id)"
+					><EditOutlined /></a-button>
+	    			<a-popconfirm title="确定删除该项？" @confirm="handleDelete(record.id)" @cancel="" ok-text="确定" cancel-text="取消">
+	    				<a-button
+	                    	v-permission.disable="'lspk:ls:menu:delete'"
+							type="link"
+							size="small"
+							title="删除"
+							danger
+						><DeleteOutlined /></a-button>
+	    			</a-popconfirm>
+				</LSActionCell>
 			</template>
 			<template #menuName="{ record, value }">
 				<template v-if="record.type === '2' || record.type === '4' || record.type === '5'">
@@ -197,6 +191,7 @@ import { getPage, del, updateIsShow, sort } from '@/api/backend/_ls/systemManage
 
 // 组件
 import { AntdIcon, AntdTable, LSTableOperator } from '@/components/_ls/ls-components'
+import LSActionCell from '@/components/_ls/antd/LSActionCell.vue'
 
 // 路由
 const route = useRoute()
