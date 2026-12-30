@@ -192,7 +192,7 @@ const rules = computed(() => {
 const init = async() => {
     form.value = {
 		type: '1',
-        isRealeased: '0',
+        isReleased: '0',
         isForce: '0',
     }
     // 清除表单验证状态
