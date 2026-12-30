@@ -42,7 +42,7 @@ import router, { initRouter } from '@/router'
 
 // 工具类
 import { StringUtils } from '@/utils/_ls/index'
-import { aesEncrypt, aesDecrypt } from '@/utils/_ls/crypto'
+import { aesEncryptCBC, aesDecryptCBC, rsaEncrypt } from '@/utils/_ls/crypto'
 
 // 常量
 import { LOCAL_STORAGE_KEY } from '@/constants/storage'
@@ -110,8 +110,8 @@ onMounted(async () => {
 
 		if (userInfo.remember) {
 			rememberPassword.value = true
-			form.value.account = aesDecrypt(userInfo.account) || ''
-			form.value.password = aesDecrypt(userInfo.password) || ''
+			form.value.account = await aesDecryptCBC(userInfo.account) || ''
+			form.value.password = await aesDecryptCBC(userInfo.password) || ''
 		}
 	}
 })
@@ -132,8 +132,8 @@ const handleLogin = () => {
 			// 记住我
 			if (rememberPassword.value) {
                 localStorage.setItem(LOCAL_STORAGE_KEY.LS_BACKEND_LOGIN_USER_INFO, JSON.stringify({
-					account: aesEncrypt(form.value.account),
-					password: aesEncrypt(form.value.password),
+					account: await aesEncryptCBC(form.value.account),
+					password: await aesEncryptCBC(form.value.password),
 					remember: true
 				}))
             } else {
@@ -142,7 +142,7 @@ const handleLogin = () => {
 
   	  	  	const resp = await login({
 				...form.value,
-				isBackend: true,
+				password: await rsaEncrypt(form.value.password),
 				isSaveLoginStatus: isSaveLoginStatus.value,
 			})
 

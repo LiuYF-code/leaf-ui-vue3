@@ -13,7 +13,6 @@
   	  	"@wangeditor/editor-for-vue": "^5.1.12",
   	  	"ant-design-vue": "^4.2.6",
   	  	"axios": "^1.7.7",
-  	  	"crypto-js": "^4.2.0",
   	  	"echarts": "^6.0.0",
   	  	"highlight.js": "^11.12.0",
   	  	"pinia": "^3.0.4",
